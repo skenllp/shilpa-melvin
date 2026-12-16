@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shilpa &amp; Melvin — Engagement &amp; Wedding Invitation</title>
+<meta name="description" content="Shilpa Chandy &amp; Melvin Vincy — Betrothal on Saturday, 02 January 2027 at 3:30 PM, St. Thomas Forane Church, Velichiyani · Engagement &amp; Reception at 6:30 PM, CSI Parish Hall, Mundakayam · Wedding on Saturday, 23 January 2027.">
+<meta name="theme-color" content="#2a0a0e">
+
+<!-- Set your live domain in og:image and twitter:image below (needed for the WhatsApp preview). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shilpa &amp; Melvin">
+<meta property="og:title" content="Shilpa &amp; Melvin — Engagement &amp; Wedding Invitation">
+<meta property="og:description" content="Sat, 02 January 2027 · Betrothal, Velichiyani · Engagement &amp; Reception, Mundakayam · Wedding, 23 January 2027">
+<meta property="og:image" content="https://shilpa-melvin.vercel.app/assets/share-shilpa-melvin.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shilpa &amp; Melvin — Engagement 02 January 2027, Wedding 23 January 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shilpa &amp; Melvin — Engagement &amp; Wedding Invitation">
+<meta name="twitter:description" content="Sat, 02 January 2027 · Betrothal, Velichiyani · Engagement &amp; Reception, Mundakayam · Wedding, 23 January 2027">
+<meta name="twitter:image" content="https://shilpa-melvin.vercel.app/assets/share-shilpa-melvin.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/images/invitation-background.webp">
+<script>
+  document.documentElement.classList.add('js');
+  /* Intro already seen in this tab? Skip it before first paint (no flash). */
+  try { if (sessionStorage.getItem('sm-intro-seen') === '1') document.documentElement.classList.add('skip-intro'); } catch (e) {}
+</script>
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <filter id="deckle" x="-2%" y="-1%" width="104%" height="102%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter>
+</svg>
+
+<!-- ═════════════ 01 · OPENING ENVELOPE ═════════════ -->
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Open the invitation">
+  <!-- 9:16 frame: shows the video's FIRST FRAME as the opening backdrop, then plays it.
+       .intro__card sits exactly on the blank ivory card of the final frame. -->
+  <div class="intro__frame" id="introFrame" aria-hidden="true">
+    <video id="introVideo" class="intro__video" muted playsinline preload="auto" poster="assets/video/poster.jpg" tabindex="-1">
+      <source src="assets/video/envelope-open.mp4" type="video/mp4">
+    </video>
+    <div class="intro__card">
+      <p class="ic__n">Shilpa</p>
+      <p class="ic__amp">&amp;</p>
+      <p class="ic__n">Melvin</p>
+      <div class="ic__rule"></div>
+      <p class="ic__ev"><span>Engagement</span> 02 · 01 · 2027</p>
+      <p class="ic__ev"><span>Wedding</span> 23 · 01 · 2027</p>
+    </div>
+  </div>
+
+  <!-- CSS envelope: shown ONLY if the video is missing or cannot play -->
+  <div class="stage" id="stage" aria-hidden="true" hidden>
+    <div class="env" id="env">
+      <div class="env__back"></div>
+      <div class="env__card">
+        <p class="ec__lab">Invitation</p>
+        <p class="ec__n">Shilpa</p><p class="ec__amp">&amp;</p><p class="ec__n">Melvin</p>
+      </div>
+      <div class="env__front"><i></i></div>
+      <div class="env__flap"><div class="flap__face flap__out"></div><div class="flap__face flap__in"></div></div>
+      <div class="env__seal"><div class="seal"><img src="assets/images/seal.webp" alt="" width="480" height="439"><span class="seal__mono">S&amp;M</span></div></div>
+    </div>
+  </div>
+
+  <div class="intro__ui" id="introUi">
+    <div class="intro__top">
+      <p class="intro__sub">Engagement &amp; Wedding</p>
+      <p class="intro__names"><span>Shilpa</span> <i>&amp;</i> <span>Melvin</span></p>
+      <p class="intro__dates">02 · 01 · 2027 <b>&amp;</b> 23 · 01 · 2027</p>
+    </div>
+    <div class="intro__bottom">
+      <button id="openBtn" class="btn" type="button">Open Invitation</button>
+      <button id="skipBtn" class="link" type="button">Skip Intro</button>
+    </div>
+  </div>
+</div>
+
+<main id="invite" tabindex="-1">
+
+  <!-- ═════════════ 02 · MAIN INVITATION ═════════════ -->
+  <section class="page page--invite" id="invitation" aria-labelledby="names">
+    <div class="invite">
+      <!-- the opened envelope the card has just been drawn from (back layer, behind the card) -->
+      <div class="invite__env r" style="--d:.05s" aria-hidden="true"><i class="invite__flap"></i></div>
+      <article class="card r" style="--d:.2s">
+        <div class="card__paper"></div>
+        <div class="card__emboss"></div>
+        <div class="card__body">
+          <p class="host r" style="--d:.8s"><span>Mr. Chandy Thomas &amp;</span> <span>Mrs. Rejee Chandy</span><br>Earayil House, 31st Mile, Mundakayam</p>
+          <p class="req r" style="--d:1.05s">Request your gracious presence for the betrothal ceremony of</p>
+          <h1 id="names" class="couple r" style="--d:1.3s">
+            <span class="n">Shilpa</span><span class="s">Chandy</span>
+            <span class="amp">&amp;</span>
+            <span class="n">Melvin</span><span class="s">Vincy</span>
+          </h1>
+          <p class="son r" style="--d:1.6s">S/o. Late Mr. Vincy Kurian &amp; Mrs. Molly Vincy<br>Nadakavukkaran House, Ottapalam, Palakkad</p>
+          <div class="sep r" style="--d:1.8s" aria-hidden="true"></div>
+          <p class="date r" style="--d:2s"><span>Saturday,</span> <span>02 January 2027</span></p>
+        </div>
+      </article>
+      <!-- envelope pocket + wax seal (front layer, in front of the card's lower edge) -->
+      <div class="invite__front r" style="--d:.35s" aria-hidden="true">
+        <i class="invite__pocket"></i>
+        <div class="seal"><img src="assets/images/seal.webp" alt="" width="480" height="439"><span class="seal__mono">S&amp;M</span></div>
+      </div>
+      <img class="invite__bow" src="assets/images/ribbon.webp" alt="" width="700" height="467" decoding="async">
+      <img class="invite__orchids" src="assets/images/orchids.webp" alt="" width="760" height="832" decoding="async">
+    </div>
+  </section>
+
+  <!-- ═════════════ 03 · SAVE THE DATE ═════════════ -->
+  <section class="page page--std" id="save-the-date" aria-labelledby="std-title">
+    <div class="std r">
+      <div class="art">
+        <picture>
+          <source srcset="assets/images/save-the-date.webp" type="image/webp">
+          <img src="assets/images/save-the-date.png" alt="" width="941" height="1672" loading="lazy" decoding="async">
+        </picture>
+        <div class="std__paper">
+          <h2 id="std-title" class="std__label r" style="--d:.5s">Save the Dates</h2>
+          <div class="std__rule r" style="--d:.6s" aria-hidden="true"></div>
+          <a class="std__ev r" style="--d:.8s" href="#engagement">
+            <span class="std__d">02</span>
+            <span class="std__info">
+              <span class="std__what">Engagement</span>
+              <span class="std__md">January <span>2027</span></span>
+              <span class="std__wd">Saturday</span>
+            </span>
+          </a>
+          <div class="std__mid r" style="--d:.95s" aria-hidden="true"></div>
+          <a class="std__ev r" style="--d:1.1s" href="#wedding">
+            <span class="std__d">23</span>
+            <span class="std__info">
+              <span class="std__what">Wedding</span>
+              <span class="std__md">January <span class="wy is-set" data-wy>2027</span></span>
+              <span class="std__wd">Saturday</span>
+            </span>
+          </a>
+          <p class="std__names r" style="--d:1.35s">Shilpa <i>&amp;</i> Melvin</p>
+        </div>
+      </div>
+      <div class="std__count r" style="--d:1.8s">
+        <p class="cd__for" id="cdFor">Until the Engagement</p>
+        <div class="cd" id="countdown" role="timer" aria-label="Time remaining until the engagement, 02 January 2027, 3:30 PM IST">
+          <div><b id="cdD">--</b><span>Days</span></div>
+          <div><b id="cdH">--</b><span>Hours</span></div>
+          <div><b id="cdM">--</b><span>Mins</span></div>
+          <div><b id="cdS">--</b><span>Secs</span></div>
+        </div>
+        <p class="cd__done" id="cdDone" hidden>The celebration has begun</p>
+        <div class="cal">
+          <p class="cal__lab">Add to Calendar</p>
+          <div class="cal__btns">
+            <button id="cal" class="btn btn--quiet" type="button" aria-label="Add the 2 January events to your calendar">2 January</button>
+            <!-- shown automatically once CONFIG.wedding.year is confirmed in script.js -->
+            <button id="calWed" class="btn btn--quiet" type="button" aria-label="Add the wedding to your calendar" hidden>Wedding</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ 04 · ENGAGEMENT CEREMONY ═════════════ -->
+  <section class="page page--eng" id="engagement" aria-labelledby="eng-title">
+    <div class="eng r">
+      <div class="eng__mat" aria-hidden="true"></div>
+      <div class="art">
+        <picture>
+          <source srcset="assets/images/event-frame.webp" type="image/webp">
+          <img src="assets/images/event-frame.png" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+        </picture>
+        <div class="eng__in">
+          <h2 id="eng-title" class="r" style="--d:.5s">The Betrothal<br>Ceremony</h2>
+          <div class="orn r" style="--d:.65s" aria-hidden="true"></div>
+          <p class="eng__dow r" style="--d:.8s">Saturday</p>
+          <p class="eng__date r" style="--d:.95s">02 January 2027</p>
+          <p class="eng__time r" style="--d:1.15s">3:30 PM</p>
+          <div class="orn r" style="--d:1.3s" aria-hidden="true"></div>
+          <p class="eng__venue r" style="--d:1.45s">St. Thomas Forane Church</p>
+          <p class="eng__place r" style="--d:1.55s">Velichiyani, Kerala</p>
+          <a class="btn btn--gold r" style="--d:1.75s" data-map="engagement" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&amp;query=St.+Thomas+Forane+Church+Velichiyani+Kerala">View Location</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ 05 · RECEPTION ═════════════ -->
+  <section class="page page--rec" id="reception" aria-labelledby="rec-title">
+    <div class="rec">
+      <div class="rec__env r" aria-hidden="true"><i class="rec__flap"></i></div>
+      <article class="rec__card r" style="--d:.25s">
+        <img class="rec__flourish" src="assets/images/botanical-flourish.webp" alt="" width="900" height="900" loading="lazy" decoding="async">
+        <div class="rec__in">
+          <p class="rec__over r" style="--d:.8s"><span>Engagement</span> &amp;</p>
+          <h2 id="rec-title" class="rec__title r" style="--d:.95s" aria-label="Engagement and reception">Reception</h2>
+          <div class="orn orn--sm r" style="--d:1.1s" aria-hidden="true"></div>
+          <p class="rec__dow r" style="--d:1.25s">Saturday</p>
+          <p class="rec__date r" style="--d:1.35s">02 January 2027</p>
+          <p class="rec__time r" style="--d:1.5s">6:30 PM</p>
+          <p class="rec__venue r" style="--d:1.7s">CSI Parish Hall</p>
+          <p class="rec__place r" style="--d:1.8s">Mundakayam, Kerala</p>
+          <a class="btn btn--gold r" style="--d:2s" data-map="reception" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&amp;query=CSI+Parish+Hall+Mundakayam+Kerala">View Location</a>
+        </div>
+      </article>
+      <img class="rec__orchids" src="assets/images/orchids.webp" alt="" width="760" height="832" loading="lazy" decoding="async">
+      <img class="rec__bow" src="assets/images/ribbon.webp" alt="" width="700" height="467" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <!-- ═════════════ W1 · HOLY MATRIMONY INVITATION ═════════════ -->
+  <section class="page page--wed" id="wedding" aria-labelledby="wed-names">
+    <div class="wed">
+      <div class="wed__mat r" style="--d:.05s" aria-hidden="true"></div>
+      <article class="card card--wed r" style="--d:.2s">
+        <div class="card__paper"></div>
+        <div class="card__emboss"></div>
+        <div class="card__body">
+          <img class="wed__flourish r" style="--d:.55s" src="assets/images/botanical-flourish.webp" alt="" width="719" height="821" loading="lazy" decoding="async">
+          <p class="wed__kicker r" style="--d:.7s">Wedding</p>
+          <div class="sep sep--sm r" style="--d:.8s" aria-hidden="true"></div>
+          <p class="host r" style="--d:.9s"><span>Mrs. Molly Vincy &amp;</span> <span>Late Mr. Vincy Kurian</span><br>Nadakavukkaran House, Ottapalam, Palakkad</p>
+          <p class="req r" style="--d:1.05s">Request your gracious presence in the wedding of our Son</p>
+          <h2 id="wed-names" class="couple r" style="--d:1.3s">
+            <span class="n">Melvin</span><span class="s">Vincy</span>
+            <span class="amp">&amp;</span>
+            <span class="n">Shilpa</span><span class="s">Chandy</span>
+          </h2>
+          <p class="son r" style="--d:1.6s">D/o. Mr. Chandy Thomas &amp; Mrs. Rejee Chandy<br>Earayil House, 31st Mile, Mundakayam</p>
+          <div class="sep r" style="--d:1.8s" aria-hidden="true"></div>
+          <p class="date r" style="--d:2s"><span>Saturday,</span> <span>23 January</span></p>
+          <p class="wed__year r" style="--d:2.1s"><span class="wy is-set" data-wy>2027</span></p>
+        </div>
+      </article>
+      <img class="wed__orchids" src="assets/images/orchids.webp" alt="" width="760" height="832" loading="lazy" decoding="async">
+      <img class="wed__bow" src="assets/images/ribbon.webp" alt="" width="700" height="467" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <!-- ═════════════ W2 · HOLY MATRIMONY CEREMONY ═════════════ -->
+  <section class="page page--wcer" id="wedding-ceremony" aria-labelledby="wcer-title">
+    <div class="wcer r">
+      <div class="eng__mat" aria-hidden="true"></div>
+      <div class="art">
+        <img src="assets/images/frame-floral.webp" alt="" width="900" height="1125" loading="lazy" decoding="async">
+        <div class="wcer__in">
+          <p class="wcer__over r" style="--d:.4s">Shilpa <i>&amp;</i> Melvin</p>
+          <h2 id="wcer-title" class="r" style="--d:.5s">The<br>Wedding</h2>
+          <div class="orn r" style="--d:.65s" aria-hidden="true"></div>
+          <p class="eng__dow r" style="--d:.8s">Saturday</p>
+          <p class="eng__date r" style="--d:.95s">23 January <span class="wy is-set" data-wy>2027</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ 07 · CLOSING ═════════════ -->
+  <footer class="page page--close" id="closing">
+    <img class="close__orch close__orch--l" src="assets/images/orchids.webp" alt="" width="760" height="832" loading="lazy" decoding="async">
+    <img class="close__orch close__orch--r" src="assets/images/orchids.webp" alt="" width="760" height="832" loading="lazy" decoding="async">
+    <div class="close">
+      <div class="seal seal--lg r"><img src="assets/images/seal.webp" alt="" width="480" height="439" loading="lazy" decoding="async"><span class="seal__mono">S&amp;M</span></div>
+      <div class="sep r" style="--d:.65s" aria-hidden="true"></div>
+      <p class="close__names r" style="--d:.75s">Shilpa <i>&amp;</i> Melvin</p>
+      <dl class="close__dates r" style="--d:.9s">
+        <div><dt>Engagement</dt><dd class="close__date">02 <b>·</b> 01 <b>·</b> 2027</dd></div>
+        <div><dt>Wedding</dt><dd class="close__date">23 <b>·</b> 01<span data-wy-tail> <b>·</b> 2027</span></dd></div>
+      </dl>
+      <nav class="tools r" style="--d:1.05s" aria-label="Invitation actions">
+        <button id="share" class="btn btn--quiet" type="button">Share Invitation</button>
+        <button id="top" class="btn btn--quiet" type="button">Back to Top</button>
+      </nav>
+      <p class="credit r" style="--d:1.2s">Developed by <a href="https://sahilmuhd.com/" target="_blank" rel="noopener">Sahil</a></p>
+    </div>
+  </footer>
+</main>
+
+<!-- background music: starts on "Open Invitation" / "Skip Intro"; toggle with the button -->
+<audio id="music" src="assets/audio/a-thousand-years.mp3" preload="none" loop></audio>
+<button id="musicBtn" class="music" type="button" aria-pressed="false" aria-label="Play music" hidden>
+  <svg class="music__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<nav class="dots" aria-label="Invitation pages">
+  <a href="#invitation" aria-label="Invitation"></a>
+  <a href="#save-the-date" aria-label="Save the dates"></a>
+  <a href="#engagement" aria-label="Engagement ceremony"></a>
+  <a href="#reception" aria-label="Engagement reception"></a>
+  <a class="dots__gap" href="#wedding" aria-label="Wedding invitation"></a>
+  <a href="#wedding-ceremony" aria-label="Wedding ceremony"></a>
+  <a href="#closing" aria-label="Closing"></a>
+</nav>
+</body>
+</html>
