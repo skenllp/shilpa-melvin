@@ -397,7 +397,9 @@
       submitBtn.textContent = 'Sending...';
       statusEl.hidden = true;
       try {
-        await fetch(endpoint, { method: 'POST', mode: 'no-cors', body: payload });
+        const res = await fetch(endpoint, { method: 'POST', body: payload });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Submission failed');
         showStatus(
           accepting
             ? 'Thank you, ' + name + '! Your RSVP has been recorded.'
@@ -407,7 +409,7 @@
         rsvpForm.reset();
         toggleGuests();
       } catch (err) {
-        showStatus('Could not send your RSVP right now. Please try again.', true);
+        showStatus('Could not record your RSVP. Please check the Apps Script deployment or try again.', true);
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = prevLabel;
