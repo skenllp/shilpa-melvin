@@ -32,10 +32,22 @@
       location: 'CSI Parish Hall, Mundakayam, Kerala',
       description: 'Engagement and Reception at 6:30 PM.'
     },
-    /* Wedding: date only. No time or venue has been given yet. */
+    /* ── CELEBRATION 2 · WEDDING & RECEPTION (confirmed) ── */
+    // 23 Jan 2027, 10:30 AM IST & 1:00 PM IST
     wedding: {
       year: 2027, month: 1, day: 23, weekday: 6,
-      calendar: { title: 'Wedding of Shilpa & Melvin', location: '', description: 'Wedding of Shilpa & Melvin.' }
+      start: '2027-01-23T10:30:00+05:30',
+      calendar: {
+        title: 'Wedding of Shilpa & Melvin',
+        location: 'St. Francis of Assisi Church, Kadambur, Kerala',
+        description: 'Holy Matrimony at 10:30 AM.'
+      },
+      reception: {
+        start: '2027-01-23T13:00:00+05:30',
+        title: 'Wedding Reception of Shilpa & Melvin',
+        location: 'Ishaar International Convention Centre, Ambalapara, Ottapalam, Kerala',
+        description: 'Wedding Reception at 1:00 PM.'
+      }
     }
   };
 
@@ -122,18 +134,20 @@
     return y;
   })();
   const two = n => String(n).padStart(2, '0');
-  const weddingStart = weddingYear ? Date.parse(weddingYear + '-' + two(W.month) + '-' + two(W.day) + 'T00:00:00+05:30') : NaN;
+  const weddingStart = weddingYear ? Date.parse(weddingYear + '-' + two(W.month) + '-' + two(W.day) + 'T10:30:00+05:30') : NaN;
   if (weddingYear) {
     html.classList.add('wedding-confirmed');
     d.querySelectorAll('[data-wy]').forEach(el => { el.textContent = weddingYear; el.classList.add('is-set'); });
     d.querySelectorAll('[data-wy-tail]').forEach(el => { el.innerHTML = ' <b>·</b> ' + weddingYear; el.hidden = false; });
   }
-  const weddingDateText = 'Saturday, 23 January' + (weddingYear ? ' ' + weddingYear : '');
+  const weddingDateText = 'Saturday, 23 January' + (weddingYear ? ' ' + weddingYear : '') + ', 10:30 AM IST';
   const shareText = 'You are warmly invited to celebrate Shilpa & Melvin.\n' +
     'Saturday, 02 January 2027\n' +
     'Betrothal: 3:30 PM, St. Thomas Forane Church, Velichiyani\n' +
     'Engagement & Reception: 6:30 PM, CSI Parish Hall, Mundakayam\n' +
-    'Wedding: ' + weddingDateText;
+    'Saturday, 23 January 2027\n' +
+    'Wedding: 10:30 AM, St. Francis of Assisi Church, Kadambur\n' +
+    'Reception: 1:00 PM, Ishaar International Convention Centre, Ambalapara, Ottapalam';
   if (video) {   // remember early failures (missing file etc.) so Open can fall back instantly
     const mark = () => { videoBroken = true; };
     video.addEventListener('error', mark);
@@ -328,8 +342,10 @@
   const calWed = $('calWed');
   if (calWed && weddingYear) {
     calWed.hidden = false;
-    calWed.addEventListener('click', () => downloadIcs(
-      [{ ...W.calendar, uid: 'wedding-20270123', allDay: '20270123' }], 'shilpa-melvin-wedding.ics'));
+    calWed.addEventListener('click', () => downloadIcs([
+      { ...W.calendar, uid: 'wedding-20270123', start: weddingStart },
+      { ...W.reception, uid: 'wedding-reception-20270123', start: Date.parse(W.reception.start) }
+    ], 'shilpa-melvin-wedding.ics'));
   }
 
   /* ───────────── 07 · share + back to top ───────────── */
