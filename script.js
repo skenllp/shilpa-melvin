@@ -32,10 +32,9 @@
       location: 'CSI Parish Hall, Mundakayam, Kerala',
       description: 'Engagement and Reception at 6:30 PM.'
     },
-    /* ── CELEBRATION 2 · WEDDING & RECEPTION (confirmed) ── */
-    // 23 Jan 2027, 10:30 AM IST & 1:00 PM IST
+    /* ── CELEBRATION 2 · WEDDING & RECEPTION (commented out for now) ── */
     wedding: {
-      year: 2027, month: 1, day: 23, weekday: 6,
+      year: null, month: 1, day: 23, weekday: 6,
       start: '2027-01-23T10:30:00+05:30',
       calendar: {
         title: 'Wedding of Shilpa & Melvin',
@@ -144,10 +143,10 @@
   const shareText = 'You are warmly invited to celebrate Shilpa & Melvin.\n' +
     'Saturday, 02 January 2027\n' +
     'Betrothal: 3:30 PM, St. Thomas Forane Church, Velichiyani\n' +
-    'Engagement & Reception: 6:30 PM, CSI Parish Hall, Mundakayam\n' +
-    'Saturday, 23 January 2027\n' +
-    'Wedding: 10:30 AM, St. Francis of Assisi Church, Kadambur\n' +
-    'Reception: 1:00 PM, Ishaar International Convention Centre, Ambalapara, Ottapalam';
+    'Engagement: 6:30 PM, CSI Parish Hall, Mundakayam';
+    // + '\nSaturday, 23 January 2027\n' +
+    // 'Wedding: 10:30 AM, St. Francis of Assisi Church, Kadambur\n' +
+    // 'Reception: 1:00 PM, Ishaar International Convention Centre, Ambalapara, Ottapalam';
   if (video) {   // remember early failures (missing file etc.) so Open can fall back instantly
     const mark = () => { videoBroken = true; };
     video.addEventListener('error', mark);
@@ -353,7 +352,7 @@
     const url = siteUrl();
     const touch = matchMedia('(pointer: coarse)').matches;
     if (touch && navigator.share) {             // phones: native sheet (WhatsApp included)
-      try { await navigator.share({ title: 'Shilpa & Melvin — Engagement & Wedding Invitation', text: shareText, url }); return; }
+      try { await navigator.share({ title: 'Shilpa & Melvin — Engagement Invitation', text: shareText, url }); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
     }
     window.open('https://wa.me/?text=' + encodeURIComponent(shareText + '\n' + url), '_blank', 'noopener');
