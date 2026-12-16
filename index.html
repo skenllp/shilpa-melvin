@@ -306,12 +306,71 @@
   </section>
   ═════════════ -->
 
+  <!-- ═════════════ 06 · RSVP ═════════════ -->
+  <section class="page page--rsvp" id="rsvp" aria-labelledby="rsvp-title">
+    <div class="rsvp">
+      <div class="rsvp__mat r" style="--d:.05s" aria-hidden="true"></div>
+      <article class="card card--rsvp r" style="--d:.2s">
+        <div class="card__paper"></div>
+        <div class="card__emboss"></div>
+        <div class="card__body">
+          <p class="rsvp__over r" style="--d:.45s">Kindly Reply</p>
+          <h2 id="rsvp-title" class="rsvp__title r" style="--d:.6s">RSVP</h2>
+          <div class="sep sep--sm r" style="--d:.75s" aria-hidden="true"></div>
+          <p class="rsvp__sub r" style="--d:.85s">We would be delighted to know if you can join us on Saturday, 02 January 2027.</p>
+          <form id="rsvpForm" class="rsvp__form r" style="--d:1s" novalidate>
+            <div class="rsvp__field">
+              <label class="rsvp__label" for="rsvpName">Your Name</label>
+              <input id="rsvpName" class="rsvp__input" name="name" type="text" required autocomplete="name" placeholder="Enter your full name">
+            </div>
+            <fieldset class="rsvp__field rsvp__fieldset">
+              <legend class="rsvp__label">Attendance</legend>
+              <div class="rsvp__choices">
+                <label class="rsvp__choice">
+                  <input type="radio" name="attendance" value="accept" checked>
+                  <span>Joyfully Accepts</span>
+                </label>
+                <label class="rsvp__choice">
+                  <input type="radio" name="attendance" value="decline">
+                  <span>Regretfully Declines</span>
+                </label>
+              </div>
+            </fieldset>
+            <div class="rsvp__field" id="rsvpGuestsWrap">
+              <label class="rsvp__label" for="rsvpGuests">Number of Guests</label>
+              <select id="rsvpGuests" class="rsvp__input rsvp__select" name="guests">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
+              </select>
+            </div>
+            <div class="rsvp__field">
+              <label class="rsvp__label" for="rsvpNote">Message <span class="rsvp__opt">(Optional)</span></label>
+              <textarea id="rsvpNote" class="rsvp__input rsvp__textarea" name="note" rows="2" placeholder="Wishes or note for Shilpa &amp; Melvin"></textarea>
+            </div>
+            <button id="rsvpSubmit" class="btn rsvp__submit" type="submit">Send RSVP</button>
+            <p id="rsvpStatus" class="rsvp__status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- ═════════════ 07 · CLOSING ═════════════ -->
   <footer class="page page--close" id="closing">
     <img class="close__orch close__orch--l" src="assets/images/orchids.webp" alt="" width="760" height="832" loading="lazy" decoding="async">
     <img class="close__orch close__orch--r" src="assets/images/orchids.webp" alt="" width="760" height="832" loading="lazy" decoding="async">
     <div class="close">
       <div class="seal seal--lg r"><img src="assets/images/seal.webp" alt="" width="480" height="439" loading="lazy" decoding="async"><span class="seal__mono">S&amp;M</span></div>
+      <div class="comp r" style="--d:.55s">
+        <div>
+          <p class="comp__for">Sharing the happiness</p>
+          <p class="sig">Sanika Chandy</p>
+        </div>
+      </div>
       <div class="sep r" style="--d:.65s" aria-hidden="true"></div>
       <p class="close__names r" style="--d:.75s">Shilpa <i>&amp;</i> Melvin</p>
       <dl class="close__dates r" style="--d:.9s">
@@ -344,6 +403,7 @@
   <a href="#wedding-ceremony" aria-label="Wedding ceremony"></a>
   <a href="#wedding-reception" aria-label="Wedding reception"></a>
   -->
+  <a href="#rsvp" aria-label="RSVP"></a>
   <a href="#closing" aria-label="Closing"></a>
 </nav>
 </body>

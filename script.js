@@ -8,6 +8,8 @@
   const CONFIG = {
     // Public URL used when guests share. Leave '' to read <meta property="og:url"> from index.html.
     siteUrl: '',
+    // Google Apps Script Web App URL (/exec) for saving RSVPs to Google Sheets.
+    rsvpUrl: 'https://script.google.com/macros/s/AKfycbxjTClly0uA6i-jkbSmlCOp5pNuVa4i0pBE03TWScWLSoB869dJzCt5cZPUf1sJ0oFyBw/exec',
     // Exact Google Maps links. Leave '' to keep the Maps *search* links already in index.html.
     maps: { engagement: '', reception: '', wedding: '', weddingReception: '' },
     // Play the opening video's own audio. Off: the background music plays instead.
@@ -345,6 +347,72 @@
       { ...W.calendar, uid: 'wedding-20270123', start: weddingStart },
       { ...W.reception, uid: 'wedding-reception-20270123', start: Date.parse(W.reception.start) }
     ], 'shilpa-melvin-wedding.ics'));
+  }
+
+  /* ───────────── 06 · rsvp (Google Sheets via Apps Script) ───────────── */
+  const rsvpForm = $('rsvpForm');
+  if (rsvpForm) {
+    const nameEl = $('rsvpName'), guestsWrap = $('rsvpGuestsWrap'), guestsEl = $('rsvpGuests'),
+      noteEl = $('rsvpNote'), submitBtn = $('rsvpSubmit'), statusEl = $('rsvpStatus');
+    const toggleGuests = () => {
+      const att = rsvpForm.querySelector('input[name="attendance"]:checked');
+      const accepting = !att || att.value === 'accept';
+      if (guestsWrap) guestsWrap.hidden = !accepting;
+      if (guestsEl) guestsEl.disabled = !accepting;
+    };
+    rsvpForm.querySelectorAll('input[name="attendance"]').forEach(r => r.addEventListener('change', toggleGuests));
+    toggleGuests();
+    nameEl.addEventListener('input', () => nameEl.classList.remove('is-invalid'));
+
+    const showStatus = (msg, isError) => {
+      statusEl.textContent = msg;
+      statusEl.classList.toggle('is-error', Boolean(isError));
+      statusEl.hidden = false;
+    };
+
+    rsvpForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = nameEl.value.trim();
+      if (!name) {
+        nameEl.classList.add('is-invalid');
+        showStatus('Please enter your name to send your RSVP.', true);
+        nameEl.focus();
+        return;
+      }
+      const endpoint = (CONFIG.rsvpUrl || '').trim();
+      if (!endpoint) {
+        showStatus('RSVP form is not connected to Google Sheets yet.', true);
+        return;
+      }
+      const att = rsvpForm.querySelector('input[name="attendance"]:checked');
+      const accepting = !att || att.value === 'accept';
+      const payload = new URLSearchParams({
+        name,
+        attendance: accepting ? 'Joyfully Accepts' : 'Regretfully Declines',
+        guests: accepting && guestsEl ? guestsEl.value : '0',
+        note: noteEl ? noteEl.value.trim() : ''
+      });
+      const prevLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusEl.hidden = true;
+      try {
+        await fetch(endpoint, { method: 'POST', mode: 'no-cors', body: payload });
+        showStatus(
+          accepting
+            ? 'Thank you, ' + name + '! Your RSVP has been recorded.'
+            : 'Thank you for letting us know, ' + name + '. Your response has been recorded.',
+          false
+        );
+        rsvpForm.reset();
+        toggleGuests();
+      } catch (err) {
+        showStatus('Could not send your RSVP right now. Please try again.', true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevLabel;
+      }
+    });
   }
 
   /* ───────────── 07 · share + back to top ───────────── */
