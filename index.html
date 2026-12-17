@@ -306,7 +306,41 @@
   </section>
   ═════════════ -->
 
-  <!-- ═════════════ 06 · RSVP ═════════════ -->
+  <!-- ═════════════ 06 · MOMENTS ═════════════ -->
+  <section class="page page--moments" id="moments" aria-labelledby="moments-title">
+    <div class="moments">
+      <header class="moments__head">
+        <p class="moments__over r" style="--d:.15s">Shilpa <i>&amp;</i> Melvin</p>
+        <h2 id="moments-title" class="moments__title r" style="--d:.3s">Moments</h2>
+        <div class="orn r" style="--d:.45s" aria-hidden="true"></div>
+      </header>
+      <div class="moments__collage">
+        <button class="moment moment--1 r" type="button" style="--d:.55s;--rot:-2.4deg"
+                data-full="assets/images/moments/moment-1.jpg"
+                aria-label="View photo 1 of Shilpa and Melvin">
+          <span class="moment__frame">
+            <img src="assets/images/moments/moment-1.jpg" alt="Shilpa and Melvin walking hand in hand" width="973" height="1280" loading="lazy" decoding="async">
+          </span>
+        </button>
+        <button class="moment moment--2 r" type="button" style="--d:.7s;--rot:2.6deg"
+                data-full="assets/images/moments/moment-2.jpg"
+                aria-label="View photo 2 of Shilpa and Melvin">
+          <span class="moment__frame">
+            <img src="assets/images/moments/moment-2.jpg" alt="Shilpa and Melvin standing together outdoors" width="719" height="1280" loading="lazy" decoding="async">
+          </span>
+        </button>
+        <button class="moment moment--3 r" type="button" style="--d:.85s;--rot:-1.6deg"
+                data-full="assets/images/moments/moment-3.jpg"
+                aria-label="View photo 3 of Shilpa and Melvin">
+          <span class="moment__frame">
+            <img src="assets/images/moments/moment-3.jpg" alt="Shilpa and Melvin smiling together" width="960" height="1280" loading="lazy" decoding="async">
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ 07 · RSVP ═════════════ -->
   <section class="page page--rsvp" id="rsvp" aria-labelledby="rsvp-title">
     <div class="rsvp">
       <div class="rsvp__mat r" style="--d:.05s" aria-hidden="true"></div>
@@ -403,8 +437,18 @@
   <a href="#wedding-ceremony" aria-label="Wedding ceremony"></a>
   <a href="#wedding-reception" aria-label="Wedding reception"></a>
   -->
+  <a href="#moments" aria-label="Moments"></a>
   <a href="#rsvp" aria-label="RSVP"></a>
   <a href="#closing" aria-label="Closing"></a>
 </nav>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button id="lbClose" class="lightbox__close" type="button" aria-label="Close photo">&times;</button>
+  <button id="lbPrev" class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+  <figure class="lightbox__figure">
+    <img id="lbImg" src="" alt="">
+  </figure>
+  <button id="lbNext" class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+</div>
 </body>
 </html>

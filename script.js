@@ -349,7 +349,45 @@
     ], 'shilpa-melvin-wedding.ics'));
   }
 
-  /* ───────────── 06 · rsvp (Google Sheets via Apps Script) ───────────── */
+  /* ───────────── 06 · moments lightbox ───────────── */
+  const lb = $('lightbox'), lbImg = $('lbImg'), lbClose = $('lbClose'), lbPrev = $('lbPrev'), lbNext = $('lbNext');
+  const momentBtns = [...d.querySelectorAll('.moment[data-full]')];
+  if (lb && lbImg && momentBtns.length) {
+    let lbIndex = 0, lastFocus = null;
+    const showPhoto = idx => {
+      lbIndex = (idx + momentBtns.length) % momentBtns.length;
+      const btn = momentBtns[lbIndex], img = btn.querySelector('img');
+      lbImg.src = btn.dataset.full;
+      lbImg.alt = img ? img.alt : '';
+    };
+    const openLb = idx => {
+      lastFocus = d.activeElement;
+      showPhoto(idx);
+      lb.hidden = false;
+      body.classList.add('locked');
+      if (lbClose) lbClose.focus();
+    };
+    const closeLb = () => {
+      if (lb.hidden) return;
+      lb.hidden = true;
+      body.classList.remove('locked');
+      lbImg.src = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+    momentBtns.forEach((btn, i) => btn.addEventListener('click', () => openLb(i)));
+    if (lbClose) lbClose.addEventListener('click', closeLb);
+    if (lbPrev) lbPrev.addEventListener('click', () => showPhoto(lbIndex - 1));
+    if (lbNext) lbNext.addEventListener('click', () => showPhoto(lbIndex + 1));
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    d.addEventListener('keydown', e => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') showPhoto(lbIndex - 1);
+      else if (e.key === 'ArrowRight') showPhoto(lbIndex + 1);
+    });
+  }
+
+  /* ───────────── 07 · rsvp (Google Sheets via Apps Script) ───────────── */
   const rsvpForm = $('rsvpForm');
   if (rsvpForm) {
     const nameEl = $('rsvpName'), guestsWrap = $('rsvpGuestsWrap'), guestsEl = $('rsvpGuests'),
